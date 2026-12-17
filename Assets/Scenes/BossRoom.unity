@@ -615,7 +615,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossMissileBarrage
   missilePrefab: {fileID: 6235667561248453444, guid: a7351653789412444b9f53110c88c9e0, type: 3}
-  initForce: 1.5
+  initForce: 2
   distance: 1
   interval: 0.05
   count: 4
