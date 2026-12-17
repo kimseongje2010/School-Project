@@ -59,10 +59,10 @@ public class Boss : MonoBehaviour
         BH = GetComponent<BossBulletHell>();
         MB = GetComponent<BossMissileBarrage>();
 
-        bossState = BossState.Init;
+        bossState = BossState.Idle;
 
-        attacks.Add(LaserSweep);
-        attacks.Add(BulletHell);
+        // attacks.Add(LaserSweep);
+        // attacks.Add(BulletHell);
         attacks.Add(MissileAttack);
     }
 
