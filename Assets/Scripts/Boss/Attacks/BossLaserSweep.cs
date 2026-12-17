@@ -4,7 +4,11 @@ using UnityEngine;
 public class BossLaserSweep : MonoBehaviour
 {
     public Vector2 origin = Vector3.zero;
+
+    [SerializeField] private GameObject tipObj;
+
     private LineRenderer lr;
+    private Vector3 tipInitPos;
     private float damage = 5;
     private float dur;
     private float t = 0;
@@ -14,6 +18,7 @@ public class BossLaserSweep : MonoBehaviour
     private void Start()
     {
         lr = GetComponent<LineRenderer>();
+        tipInitPos = tipObj.transform.position;
     }
 
     private void Update()
@@ -36,6 +41,7 @@ public class BossLaserSweep : MonoBehaviour
             }
 
             lr.SetPosition(1, hit.point);
+            tipObj.transform.position = hit.point;
 
             t += Time.deltaTime;
         }
@@ -48,6 +54,7 @@ public class BossLaserSweep : MonoBehaviour
         dur = duration;
         lr.SetPosition(0, origin);
         lr.SetPosition(1, new Vector3(-13, origin.y, 0));
+        tipObj.transform.position = new Vector3(-13, origin.y, 0);
     }
 
     public void StartAttack()
@@ -61,6 +68,7 @@ public class BossLaserSweep : MonoBehaviour
         didHitPlayer = false;
 
         lr.SetPosition(1, origin);
+        tipObj.transform.position = tipInitPos;
 
         t = 0;
     }

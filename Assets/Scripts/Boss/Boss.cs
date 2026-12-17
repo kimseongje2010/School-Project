@@ -71,10 +71,10 @@ public class Boss : MonoBehaviour
 
         bossState = BossState.Idle;
 
-        // attacks.Add(LaserSweep);
+        attacks.Add(LaserSweep);
         // attacks.Add(BulletHell);
         // attacks.Add(MissileAttack);
-        attacks.Add(LaserHell);
+        // attacks.Add(LaserHell);
     }
 
     private void Start()
