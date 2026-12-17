@@ -28,20 +28,29 @@ public class Boss : MonoBehaviour
     [SerializeField] private float attackTelegraphDelay = 1f;
     [SerializeField] private float attackRecoverDelay = 1f;
 
+    [Space (10f)]
     [Header ("Laser Attack")]
     private BossLaserSweep LS;
     [SerializeField] private Vector3 LAPos;
     [SerializeField] private float LSDuration = 4f;
     
+    [Space (10f)]
     [Header ("Bullet Hell")]
     private BossBulletHell BH;
     [SerializeField] private Vector3 BHPos;
     [SerializeField] private float BHDuration = 4f;
     
+    [Space (10f)]
     [Header ("Missile Barrage")]
     private BossMissileBarrage MB;
     [SerializeField] private Vector3 MBPos;
     [SerializeField] private float MBDuration = 2f;
+    
+    [Space (10f)]
+    [Header ("Laser Hell")]
+    private BossLaserHell LH;
+    [SerializeField] private Vector3 LHPos;
+    [SerializeField] private float LHDuration = 2f;
 
     private BossInit bossInit;
     private BossFloat bossFloat;
@@ -58,12 +67,14 @@ public class Boss : MonoBehaviour
         LS = GetComponent<BossLaserSweep>();
         BH = GetComponent<BossBulletHell>();
         MB = GetComponent<BossMissileBarrage>();
+        LH = GetComponent<BossLaserHell>();
 
         bossState = BossState.Idle;
 
         // attacks.Add(LaserSweep);
         // attacks.Add(BulletHell);
-        attacks.Add(MissileAttack);
+        // attacks.Add(MissileAttack);
+        attacks.Add(LaserHell);
     }
 
     private void Start()
@@ -175,6 +186,33 @@ public class Boss : MonoBehaviour
         // Recovery
         bossState = BossState.Recovery;
         BH.EndAttack();
+        StartCoroutine(MoveTo(initPos, 0.5f));
+        bossFloat.SetMovementActive(true);
+        yield return new WaitForSeconds(attackRecoverDelay);
+
+        bossState = BossState.Idle;
+    }
+
+    private IEnumerator LaserHell()
+    {
+        bossState = BossState.StartAttack;
+        Debug.Log("Laser hell attack started!");
+        StartCoroutine(MoveTo(LHPos, 0.5f));
+        bossFloat.SetMovementActive(false);
+        yield return new WaitForSeconds(attackStartDelay);
+
+        // Telegraph
+        bossState = BossState.Telegraph;
+        LH.StartAttack(attackTelegraphDelay);   // 불렛스프레드 안에 텔레그래프 기능이 있음
+        yield return new WaitForSeconds(attackTelegraphDelay);
+
+        // Attack
+        bossState = BossState.Attacking;
+        yield return new WaitForSeconds(LHDuration);
+
+        // Recovery
+        bossState = BossState.Recovery;
+        LH.EndAttack();
         StartCoroutine(MoveTo(initPos, 0.5f));
         bossFloat.SetMovementActive(true);
         yield return new WaitForSeconds(attackRecoverDelay);

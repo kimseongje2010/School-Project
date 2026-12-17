@@ -18,18 +18,6 @@ public class BossBulletHell : MonoBehaviour
     [SerializeField] private GameObject prefab;
     [SerializeField] private SpawnData[] pattern;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     private IEnumerator Attack(float t)
     {
         int l = pattern.Length;

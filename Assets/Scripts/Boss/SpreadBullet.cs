@@ -13,11 +13,12 @@ public class SpreadBullet : MonoBehaviour
     [SerializeField] private GameObject bullet;
     [SerializeField] private float speed = 1f;
     [SerializeField] private float interval = 0.1f;
+    private IProjectileInit initializer;
     public int count = 8;
 
-    private void Start()
+    private void Awake()
     {
-        
+        initializer = GetComponent<IProjectileInit>();
     }
 
     private void Cycle()
@@ -27,13 +28,11 @@ public class SpreadBullet : MonoBehaviour
         for (int i = 0; i < count; i++)
         {
             GameObject tmp = Instantiate(bullet, transform.position, quaternion.identity);
-            EnemyBullet enemyBullet = tmp.GetComponent<EnemyBullet>();
 
             float angle = topAngle - (spread / 2) + i * (spread / (count - 1));
             Vector3 direction = new(Mathf.Cos(angle), Mathf.Sin(angle));
 
-            enemyBullet.SetSpeed(speed);
-            enemyBullet.SetDirection(direction);
+            initializer.Initialize(tmp, direction, speed);
         }
     }
 

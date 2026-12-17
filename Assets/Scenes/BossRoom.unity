@@ -340,6 +340,7 @@ GameObject:
   - component: {fileID: 846627188}
   - component: {fileID: 846627189}
   - component: {fileID: 846627190}
+  - component: {fileID: 846627191}
   - component: {fileID: 846627186}
   - component: {fileID: 846627187}
   m_Layer: 2
@@ -620,6 +621,32 @@ MonoBehaviour:
   interval: 0.05
   count: 4
   cycles: 2
+--- !u!114 &846627191
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 846627182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d71303ffd8fc3554998274846e836583, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossLaserHell
+  prefab: {fileID: 0}
+  pattern:
+  - position: {x: 0, y: 0, z: 0}
+    top: {x: 0, y: 1}
+    isCircle: 1
+    spread: 2
+    duration: 0.2
+    count: 8
+  - position: {x: 0, y: 0, z: 0}
+    top: {x: 0.9238795, y: 0.3826834}
+    isCircle: 0
+    spread: 2
+    duration: 0
+    count: 8
 --- !u!1 &1047570701
 GameObject:
   m_ObjectHideFlags: 0
