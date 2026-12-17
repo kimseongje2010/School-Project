@@ -392,6 +392,8 @@ MonoBehaviour:
   BHDuration: 3
   MBPos: {x: 0, y: 2, z: 0}
   MBDuration: 2
+  LHPos: {x: 0, y: 0, z: 0}
+  LHDuration: 3
 --- !u!4 &846627185
 Transform:
   m_ObjectHideFlags: 0
@@ -595,7 +597,7 @@ MonoBehaviour:
     top: {x: 0, y: 1}
     isCircle: 1
     spread: 2
-    duration: 0.2
+    duration: 0.05
     count: 8
   - position: {x: 0, y: 0, z: 0}
     top: {x: 0.9238795, y: 0.3826834}
@@ -633,17 +635,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d71303ffd8fc3554998274846e836583, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossLaserHell
-  prefab: {fileID: 0}
+  prefab: {fileID: 186978990736994864, guid: 12539e18c78753449ab454c2161664d6, type: 3}
   pattern:
   - position: {x: 0, y: 0, z: 0}
     top: {x: 0, y: 1}
     isCircle: 1
     spread: 2
-    duration: 0.2
+    duration: 0.05
     count: 8
   - position: {x: 0, y: 0, z: 0}
     top: {x: 0.9238795, y: 0.3826834}
-    isCircle: 0
+    isCircle: 1
     spread: 2
     duration: 0
     count: 8
