@@ -237,7 +237,7 @@ MonoBehaviour:
   damage: 1
   spriteObj: {fileID: 8335742063286032272}
   lifetime: 3
-  speed: 4
+  speed: 5
   destroyEffect: {fileID: 727122620582562847, guid: 8e8f9f054eb9a4806bc1edc20c7b332b, type: 3}
   explosionEffect: {fileID: 6224587211740163262, guid: dddbeb0321d4d214d85adbf8520afcb9, type: 3}
 --- !u!50 &3834334355289983648

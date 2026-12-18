@@ -9,6 +9,7 @@ public class Boss : MonoBehaviour
     public static Boss Instance{ get; private set; }
 
     public event Action<float> BossHit;
+    public event Action OnBossDeath;
     public enum BossState
     {
         Idle,
@@ -73,8 +74,8 @@ public class Boss : MonoBehaviour
 
         attacks.Add(LaserSweep);
         // attacks.Add(BulletHell);
-        // attacks.Add(MissileAttack);
-        // attacks.Add(LaserHell);
+        attacks.Add(MissileAttack);
+        attacks.Add(LaserHell);
     }
 
     private void Start()
@@ -84,7 +85,13 @@ public class Boss : MonoBehaviour
 
     private void Update()
     {
-        if (bossState == BossState.Idle)
+        bool isDead = hp <= 0;
+        
+        if (isDead)
+        {
+            OnBossDeath.Invoke();
+        }
+        if (bossState == BossState.Idle && !isDead)
         {
             DoAttack();
         }
@@ -239,5 +246,10 @@ public class Boss : MonoBehaviour
     public void TakeBulletDamage()
     {
         GetDamaged(5f);
+    }
+
+    public void Die()
+    {
+        OnBossDeath?.Invoke();
     }
 }

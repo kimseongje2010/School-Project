@@ -10,6 +10,16 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private PlayerDead playerDead;
     [SerializeField] private float bulletDamage = 4f;
 
+    private void Start()
+    {
+        Boss.Instance.OnBossDeath += GiveImmune;
+    }
+
+    private void GiveImmune()
+    {
+        canBeDamaged = false;
+    }
+
     public void TakeBulletDamage(float mult = 1)
     {
         TakeDamage(bulletDamage);
