@@ -10,6 +10,8 @@ public class DroneExplosion : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
+            collision.gameObject.GetComponent<PlayerHealth>().TakeDamage(damage);
+            
             Vector3 pos = this.transform.position;
             pos.z = -0.3f;
             GameObject ExplosionEffect = Instantiate(newPrefab) as GameObject;
@@ -32,10 +34,10 @@ public class DroneExplosion : MonoBehaviour
         {
             hp -= 2;
         }
-        else if (other.CompareTag("Player"))
-        {
-            other.gameObject.GetComponent<PlayerHealth>().TakeDamage(damage);
-        }
+        // else if (other.CompareTag("Player"))
+        // {
+        //     other.gameObject.GetComponent<PlayerHealth>().TakeDamage(damage);
+        // }
     }
 
     void Update()
