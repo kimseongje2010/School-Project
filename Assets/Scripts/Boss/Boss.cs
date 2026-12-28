@@ -29,29 +29,29 @@ public class Boss : MonoBehaviour
     [SerializeField] private float attackTelegraphDelay = 1f;
     [SerializeField] private float attackRecoverDelay = 1f;
 
-    [Space (10f)]
+    [Space (4f)]
     [Header ("Laser Attack")]
-    private BossLaserSweep LS;
     [SerializeField] private Vector3 LAPos;
     [SerializeField] private float LSDuration = 4f;
+    private BossLaserSweep LS;
     
-    [Space (10f)]
+    [Space (4f)]
     [Header ("Bullet Hell")]
-    private BossBulletHell BH;
     [SerializeField] private Vector3 BHPos;
     [SerializeField] private float BHDuration = 4f;
+    private BossBulletHell BH;
     
-    [Space (10f)]
+    [Space (4f)]
     [Header ("Missile Barrage")]
-    private BossMissileBarrage MB;
     [SerializeField] private Vector3 MBPos;
     [SerializeField] private float MBDuration = 2f;
+    private BossMissileBarrage MB;
     
-    [Space (10f)]
+    [Space (4f)]
     [Header ("Laser Hell")]
-    private BossLaserHell LH;
     [SerializeField] private Vector3 LHPos;
     [SerializeField] private float LHDuration = 2f;
+    private BossLaserHell LH;
 
     private BossInit bossInit;
     private BossFloat bossFloat;
