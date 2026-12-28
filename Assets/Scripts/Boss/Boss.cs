@@ -24,7 +24,7 @@ public class Boss : MonoBehaviour
     public float hp;
 
     [SerializeField] private GameObject player;
-    [SerializeField] private float maxHp = 5000;
+    public float maxHp = 5000;
     [SerializeField] private float attackStartDelay = 1f;
     [SerializeField] private float attackTelegraphDelay = 1f;
     [SerializeField] private float attackRecoverDelay = 1f;
