@@ -23,7 +23,7 @@ public class SpreadBullet : MonoBehaviour
 
     private void Cycle()
     {
-        float topAngle = Mathf.Atan(top.y / top.x);
+        float topAngle = Mathf.Atan2(top.y, top.x);
 
         for (int i = 0; i < count; i++)
         {
@@ -49,7 +49,7 @@ public class SpreadBullet : MonoBehaviour
 
     private IEnumerator Telegraph(float t)
     {
-        float topAngle = Mathf.Atan(top.y / top.x);
+        float topAngle = Mathf.Atan2(top.y, top.x);
 
         for (int i = 0; i < count; i++)
         {

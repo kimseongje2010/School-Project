@@ -29,25 +29,25 @@ public class Boss : MonoBehaviour
     [SerializeField] private float attackTelegraphDelay = 1f;
     [SerializeField] private float attackRecoverDelay = 1f;
 
-    [Space (4f)]
+    [Space (0.2f)]
     [Header ("Laser Attack")]
     [SerializeField] private Vector3 LAPos;
     [SerializeField] private float LSDuration = 4f;
     private BossLaserSweep LS;
     
-    [Space (4f)]
+    [Space (0.2f)]
     [Header ("Bullet Hell")]
     [SerializeField] private Vector3 BHPos;
     [SerializeField] private float BHDuration = 4f;
     private BossBulletHell BH;
     
-    [Space (4f)]
+    [Space (0.2f)]
     [Header ("Missile Barrage")]
     [SerializeField] private Vector3 MBPos;
     [SerializeField] private float MBDuration = 2f;
     private BossMissileBarrage MB;
     
-    [Space (4f)]
+    [Space (0.2f)]
     [Header ("Laser Hell")]
     [SerializeField] private Vector3 LHPos;
     [SerializeField] private float LHDuration = 2f;
@@ -73,7 +73,7 @@ public class Boss : MonoBehaviour
         bossState = BossState.Idle;
 
         attacks.Add(LaserSweep);
-        // attacks.Add(BulletHell);
+        attacks.Add(BulletHell); 
         attacks.Add(MissileAttack);
         attacks.Add(LaserHell);
     }
