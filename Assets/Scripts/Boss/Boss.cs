@@ -52,6 +52,12 @@ public class Boss : MonoBehaviour
     [SerializeField] private Vector3 LHPos;
     [SerializeField] private float LHDuration = 2f;
     private BossLaserHell LH;
+    
+    [Space (0.2f)]
+    [Header ("Area Attack")]
+    [SerializeField] private Vector3 AAPos;
+    [SerializeField] private float AADuration= 2f;
+    private BossAreaAttack AA;
 
     private BossInit bossInit;
     private BossFloat bossFloat;
@@ -69,6 +75,7 @@ public class Boss : MonoBehaviour
         BH = GetComponent<BossBulletHell>();
         MB = GetComponent<BossMissileBarrage>();
         LH = GetComponent<BossLaserHell>();
+        AA = GetComponent<BossAreaAttack>();
 
         bossState = BossState.Idle;
 
@@ -76,6 +83,7 @@ public class Boss : MonoBehaviour
         attacks.Add(BulletHell); 
         attacks.Add(MissileAttack);
         attacks.Add(LaserHell);
+        attacks.Add(AreaAttack);
     }
 
     private void Start()
@@ -220,6 +228,33 @@ public class Boss : MonoBehaviour
         // Recovery
         bossState = BossState.Recovery;
         LH.EndAttack();
+        StartCoroutine(MoveTo(initPos, 0.5f));
+        bossFloat.SetMovementActive(true);
+        yield return new WaitForSeconds(attackRecoverDelay);
+
+        bossState = BossState.Idle;
+    }
+
+    private IEnumerator AreaAttack()
+    {
+        bossState = BossState.StartAttack;
+        Debug.Log("Area attack started!");
+        StartCoroutine(MoveTo(AAPos, 0.5f));
+        bossFloat.SetMovementActive(false);
+        yield return new WaitForSeconds(attackStartDelay);
+
+        // Telegraph
+        bossState = BossState.Telegraph;
+        AA.StartAttack(attackTelegraphDelay);   // 에어리어어택 안에 텔레그래프 기능이 있음
+        yield return new WaitForSeconds(attackTelegraphDelay);
+
+        // Attack
+        bossState = BossState.Attacking;
+        yield return new WaitForSeconds(AADuration);
+
+        // Recovery
+        bossState = BossState.Recovery;
+        AA.EndAttack();
         StartCoroutine(MoveTo(initPos, 0.5f));
         bossFloat.SetMovementActive(true);
         yield return new WaitForSeconds(attackRecoverDelay);
