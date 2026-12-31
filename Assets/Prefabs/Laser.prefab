@@ -48,7 +48,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LaserBeam
   tip: {fileID: 8649346257027024630}
-  damage: 7
+  damage: 15
 --- !u!114 &3954744337708410768
 MonoBehaviour:
   m_ObjectHideFlags: 0

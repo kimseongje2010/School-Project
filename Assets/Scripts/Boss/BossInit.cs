@@ -3,12 +3,17 @@ using UnityEngine;
 
 public class BossInit : MonoBehaviour
 {
-    [SerializeField] float cutsceneDuration = 1f;
+    [SerializeField] private GameObject title;
+    [SerializeField] private GameObject hiddenObjs;
+    [SerializeField] private float cutsceneDuration = 5f;
     private Boss boss;
 
     private void Start()
     {
         boss = Boss.Instance;
+
+        
+
         InitBoss();
     }
 
@@ -19,7 +24,7 @@ public class BossInit : MonoBehaviour
 
     private IEnumerator Init()
     {
-        yield return new WaitForSeconds(cutsceneDuration);
+        yield return new WaitForSeconds(cutsceneDuration - 1);
 
         boss.BeReady();
         

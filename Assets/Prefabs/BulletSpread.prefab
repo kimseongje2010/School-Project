@@ -51,7 +51,7 @@ MonoBehaviour:
   cycles: 3
   telegraphObj: {fileID: 3573476866895228979, guid: fe649bdfca8bf144db8cb8d40cb2e6ba, type: 3}
   bullet: {fileID: 1982042198160424844, guid: 470363e53b4c94c4fad68c60e6c83bbf, type: 3}
-  speed: 8
+  speed: 11
   interval: 0.2
   count: 8
 --- !u!114 &7898231461106626271
