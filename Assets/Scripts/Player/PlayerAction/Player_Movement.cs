@@ -27,6 +27,7 @@ public class Player_Movement : MonoBehaviour
     public static bool jumpAction = false; 
 
     Rigidbody2D rbody;
+    [SerializeField] private SpriteRenderer spriteRenderer;
 
     void Start()
     {
@@ -95,7 +96,7 @@ public class Player_Movement : MonoBehaviour
                 {
                     rbody.linearVelocity = new Vector2(vx, rbody.linearVelocity.y);
                 }
-                this.GetComponent<SpriteRenderer>().flipX = leftFlag;
+                spriteRenderer.flipX = leftFlag;
             }
         }
 
