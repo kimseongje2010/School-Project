@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerHealth : MonoBehaviour
 {
@@ -12,7 +13,10 @@ public class PlayerHealth : MonoBehaviour
 
     private void Start()
     {
-        Boss.Instance.OnBossDeath += GiveImmune;
+        if (SceneManager.GetActiveScene().name == "BossRoom")
+        {
+            Boss.Instance.OnBossDeath += GiveImmune;
+        }
     }
 
     private void GiveImmune()
