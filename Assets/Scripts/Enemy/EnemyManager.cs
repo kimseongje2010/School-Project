@@ -22,6 +22,7 @@ public class EnemyManager : MonoBehaviour
     private EnemyAttack enemyAttack;
     private EnemyMovement enemyMovement;
     private float attackTimer = 0;
+    private bool isTargeted = false;
     public GameObject target;
     public bool lookAtTarget;
     public State state;
@@ -54,7 +55,7 @@ public class EnemyManager : MonoBehaviour
     {
         Vector3 targetPos = target.transform.position;
 
-        if (Vector3.Distance(targetPos, transform.position) <= attackRange && pointAtTarget.isSeeingPlayer)
+        if (isTargeted && pointAtTarget.isSeeingPlayer)
         {
             state = State.attack;
             pointAtTarget.drawLine = true;
@@ -63,6 +64,7 @@ public class EnemyManager : MonoBehaviour
         {
             state = State.idle;
             pointAtTarget.drawLine = false;
+            isTargeted = Vector3.Distance(targetPos, transform.position) <= attackRange;
         }
 
         if (hp <= 0)
@@ -84,6 +86,8 @@ public class EnemyManager : MonoBehaviour
                 {
                     enemyAttack.AttackAt(targetPos);
                     attackTimer = 0f;
+
+                    isTargeted = Vector3.Distance(targetPos, transform.position) <= attackRange;
                 }
 
                 break;

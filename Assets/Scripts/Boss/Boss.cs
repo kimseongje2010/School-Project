@@ -77,7 +77,7 @@ public class Boss : MonoBehaviour
         LH = GetComponent<BossLaserHell>();
         AA = GetComponent<BossAreaAttack>();
 
-        bossState = BossState.Idle;
+        bossState = BossState.Init;
 
         attacks.Add(LaserSweep);
         attacks.Add(BulletHell); 

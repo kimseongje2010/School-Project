@@ -234,7 +234,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd57907e65255264389c28b5d7941c13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossMissile
-  damage: 4
+  damage: 6
   spriteObj: {fileID: 8335742063286032272}
   lifetime: 3
   speed: 5

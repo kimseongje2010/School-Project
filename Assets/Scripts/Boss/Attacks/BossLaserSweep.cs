@@ -9,7 +9,7 @@ public class BossLaserSweep : MonoBehaviour
 
     private LineRenderer lr;
     private Vector3 tipInitPos;
-    private float damage = 5;
+    private float damage = 10;
     private float dur;
     private float t = 0;
     private bool startedAttack = false;
@@ -53,8 +53,8 @@ public class BossLaserSweep : MonoBehaviour
     {
         dur = duration;
         lr.SetPosition(0, origin);
-        lr.SetPosition(1, new Vector3(-13, origin.y, 0));
-        tipObj.transform.position = new Vector3(-13, origin.y, 0);
+        lr.SetPosition(1, new Vector3(-13.5f, origin.y, 0));
+        tipObj.transform.position = new Vector3(-13.5f, origin.y, 0);
     }
 
     public void StartAttack()
