@@ -17,7 +17,7 @@ public class Player_Movement : MonoBehaviour
     float D_time; // Dash time
     float F_time; // FormConversion time
     bool Can_dash = true;
-    bool Can_formConversion = true;
+    public static bool Can_formConversion = true;
     public static bool dashAction = false;
     float dashSpeed;
 
@@ -133,7 +133,7 @@ public class Player_Movement : MonoBehaviour
         //form Conversion
         if (Can_formConversion)
         {
-            if (Input.GetKeyDown("r"))
+            if (Input.GetKeyDown("f"))
             {
                 Can_formConversion = false;
                 formConversion = !formConversion;

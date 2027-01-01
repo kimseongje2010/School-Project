@@ -206,6 +206,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 80509068222494020, guid: 7b3deba29a7f9cc42bf9f5c5fce8e5b0, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 80509068222494020, guid: 7b3deba29a7f9cc42bf9f5c5fce8e5b0, type: 3}
+      propertyPath: m_SortingLayer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 80509068222494020, guid: 7b3deba29a7f9cc42bf9f5c5fce8e5b0, type: 3}
+      propertyPath: m_SortingOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 80509068222494020, guid: 7b3deba29a7f9cc42bf9f5c5fce8e5b0, type: 3}
+      propertyPath: m_SortingLayerID
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3025535595891112236, guid: 7b3deba29a7f9cc42bf9f5c5fce8e5b0, type: 3}
       propertyPath: m_Name
       value: Fade-In
@@ -400,6 +416,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 585146058102319394, guid: 1ce52da89541d8d468a543a364c9c48e, type: 3}
+      propertyPath: m_SortingLayer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 585146058102319394, guid: 1ce52da89541d8d468a543a364c9c48e, type: 3}
+      propertyPath: m_SortingOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 585146058102319394, guid: 1ce52da89541d8d468a543a364c9c48e, type: 3}
+      propertyPath: m_SortingLayerID
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1955619132182557527, guid: 1ce52da89541d8d468a543a364c9c48e, type: 3}
       propertyPath: m_Name
       value: Fade-Out
@@ -698,9 +726,9 @@ BoxCollider2D:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 1452088522}
+  - {fileID: 605797773}
   - {fileID: 629220242}
   - {fileID: 128613947}
   - {fileID: 1537414004}
   - {fileID: 2143972336}
-  - {fileID: 1452088522}
-  - {fileID: 605797773}
