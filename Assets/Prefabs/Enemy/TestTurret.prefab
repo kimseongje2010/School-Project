@@ -272,11 +272,11 @@ MonoBehaviour:
   deathEffect: {fileID: 6224587211740163262, guid: dddbeb0321d4d214d85adbf8520afcb9, type: 3}
   hp: 100
   speed: 0
-  attackInterval: 4
+  attackInterval: 1.5
   bulletDamage: 20
   slashDamage: 50
   isMovable: 0
-  attackRange: 8
+  attackRange: 13
   target: {fileID: 0}
   lookAtTarget: 1
   state: 0

@@ -1021,10 +1021,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: TestTurret
       objectReference: {fileID: 0}
-    - target: {fileID: 7247420003298309010, guid: c7f2ea20ce1d14945967d838869ad4e5, type: 3}
-      propertyPath: attackRange
-      value: 11
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
