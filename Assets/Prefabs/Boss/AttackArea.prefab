@@ -184,7 +184,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackArea
   telegraphObj: {fileID: 1889612694799476167, guid: e38aa3951b589dc40b6289a21ff48d9a, type: 3}
-  damage: 10
+  damage: 24
   ren: {fileID: 6873636682184431045}
 --- !u!114 &868689526753775529
 MonoBehaviour:
