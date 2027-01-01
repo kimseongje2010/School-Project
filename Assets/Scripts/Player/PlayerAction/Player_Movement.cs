@@ -14,7 +14,7 @@ public class Player_Movement : MonoBehaviour
     public float dashCooldown;
     public float formConversion_Cooldown = 3f;
     
-    float D_time; // Dash time
+    public float D_time; // Dash time
     float F_time; // FormConversion time
     bool Can_dash = true;
     public static bool Can_formConversion = true;
@@ -25,6 +25,9 @@ public class Player_Movement : MonoBehaviour
     public static bool formConversion = false; //false는 검, true는 총.
 
     public static bool jumpAction = false; 
+
+    // 넉백
+    private float knockbackTimer = 0;
 
     Rigidbody2D rbody;
     [SerializeField] private SpriteRenderer spriteRenderer;
@@ -81,20 +84,28 @@ public class Player_Movement : MonoBehaviour
                     leftFlag = true;
                 }
 
-                if (formConversion) // 총 쏘는 동안 느리게 이동
+                if (knockbackTimer <= 0)
                 {
-                    if (Input.GetMouseButton(0) && ShotBullet.BulletNumber > 0)
+                    knockbackTimer = 0;
+                    if (formConversion) // 총 쏘는 동안 느리게 이동
                     {
-                        rbody.linearVelocity = new Vector2(0.5f * vx, rbody.linearVelocity.y); 
+                        if (Input.GetMouseButton(0) && ShotBullet.BulletNumber > 0)
+                        {
+                            rbody.linearVelocity = new Vector2(0.5f * vx, rbody.linearVelocity.y); 
+                        }
+                        else
+                        {
+                            rbody.linearVelocity = new Vector2(vx, rbody.linearVelocity.y);   
+                        }
                     }
                     else
                     {
-                        rbody.linearVelocity = new Vector2(vx, rbody.linearVelocity.y);   
+                        rbody.linearVelocity = new Vector2(vx, rbody.linearVelocity.y);
                     }
                 }
                 else
                 {
-                    rbody.linearVelocity = new Vector2(vx, rbody.linearVelocity.y);
+                    knockbackTimer -= Time.deltaTime;
                 }
                 spriteRenderer.flipX = leftFlag;
             }
@@ -209,5 +220,10 @@ public class Player_Movement : MonoBehaviour
         {
             groundFlag = false;
         }
+    }
+
+    public void Knockback()
+    {
+        knockbackTimer = 0.2f;
     }
 }
