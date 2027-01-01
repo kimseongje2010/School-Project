@@ -38,7 +38,7 @@ public class DroneMovement : MonoBehaviour
 
         if (!findPlayer)
         {
-        hit = Physics2D.Raycast(origin, direction, 6f);
+        hit = Physics2D.Raycast(origin, direction, 10f);
         }
 
         if (!findPlayer && hit.collider != null && hit.collider.CompareTag("Player"))
@@ -46,7 +46,7 @@ public class DroneMovement : MonoBehaviour
             follow_pos = player.transform.position;
             findPlayer = true;
         }
-        Debug.DrawRay(origin, direction * 6f, Color.red);
+        Debug.DrawRay(origin, direction * 10f, Color.red);
     }
 
     void FixedUpdate()
