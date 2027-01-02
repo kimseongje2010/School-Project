@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class Player_Movement : MonoBehaviour
 {
+    private Animator anim;
+
     // standard movement
     public float speed = 6;
     public float jumpPower = 14;
@@ -34,6 +36,7 @@ public class Player_Movement : MonoBehaviour
 
     void Start()
     {
+        anim = GetComponentInChildren<Animator>();
         rbody = GetComponent<Rigidbody2D>();
         rbody.constraints = RigidbodyConstraints2D.FreezeRotation;
 
@@ -72,6 +75,9 @@ public class Player_Movement : MonoBehaviour
         {
             if (!dashAction)
             {
+                // Running Animation
+                bool isRunning = Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.A);
+                anim.SetBool("IsRun", isRunning);
                 // standard movement
                 if (Input.GetKey("d"))
                 {
