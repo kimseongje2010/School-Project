@@ -217,5 +217,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3afa52149474016498bf7b466becd54d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DroneExplosion
-  newPrefab: {fileID: 6224587211740163262, guid: dddbeb0321d4d214d85adbf8520afcb9, type: 3}
+  explosionEffect: {fileID: 6224587211740163262, guid: dddbeb0321d4d214d85adbf8520afcb9, type: 3}
+  deathEffect: {fileID: 727122620582562847, guid: 8e8f9f054eb9a4806bc1edc20c7b332b, type: 3}
   damage: 10

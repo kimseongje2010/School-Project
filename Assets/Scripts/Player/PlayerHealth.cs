@@ -59,4 +59,13 @@ public class PlayerHealth : MonoBehaviour
         rb.AddForce(Vector2.up * knockbackVerticalForce, ForceMode2D.Impulse);
         // Debug.Log($"Knockback: {dir * knockbackNormalForce + Vector2.up * knockbackVerticalForce}");
     }
+
+    public void Heal(float amount)
+    {
+        hp += amount;
+        if (hp > maxHp)
+        {
+            hp = maxHp;
+        }
+    }
 }

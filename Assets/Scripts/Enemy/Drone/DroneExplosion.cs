@@ -2,7 +2,8 @@ using UnityEngine;
 
 public class DroneExplosion : MonoBehaviour
 {
-    public GameObject newPrefab;
+    public GameObject explosionEffect;
+    public GameObject deathEffect;
     int hp = 2;
     [SerializeField] private float damage = 10f;
 
@@ -14,13 +15,13 @@ public class DroneExplosion : MonoBehaviour
             
             Vector3 pos = this.transform.position;
             pos.z = -0.3f;
-            GameObject ExplosionEffect = Instantiate(newPrefab) as GameObject;
+            GameObject ExplosionEffect = Instantiate(explosionEffect) as GameObject;
             ExplosionEffect.transform.position = pos;
             Destroy(this.gameObject);
         }
         else if (collision.gameObject.CompareTag("Floor"))
         {
-            Dead();
+            Dead(deathEffect);
         }
     }
 
@@ -44,15 +45,15 @@ public class DroneExplosion : MonoBehaviour
     {
         if (hp <= 0 )
         {
-            Dead();
+            Dead(deathEffect);
         }
     }
 
-    void Dead()
+    void Dead(GameObject effect)
     {
         Vector3 pos = this.transform.position;
         pos.z = -0.3f;
-        GameObject ExplosionEffect = Instantiate(newPrefab) as GameObject;
+        GameObject ExplosionEffect = Instantiate(effect) as GameObject;
         ExplosionEffect.transform.position = pos;
         Destroy(this.gameObject);
     }
