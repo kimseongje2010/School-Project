@@ -78,6 +78,14 @@ public class Player_Movement : MonoBehaviour
                 // Running Animation
                 bool isRunning = Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.A);
                 anim.SetBool("IsRun", isRunning);
+                if (isRunning)
+                {
+                    transform.localScale = new Vector3(0.6f, 0.6f, 1f);
+                }
+                else
+                {
+                    transform.localScale = new Vector3(0.45f, 0.45f, 1f);
+                }
                 // standard movement
                 if (Input.GetKey("d"))
                 {
