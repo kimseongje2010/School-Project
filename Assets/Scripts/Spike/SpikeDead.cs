@@ -2,12 +2,13 @@ using UnityEngine;
 
 public class SpikeDead : MonoBehaviour
 {
-[SerializeField] private PlayerDead playerDead;
 private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            playerDead.PlayerDie();
+            PlayerHealth component = collision.gameObject.GetComponent<PlayerHealth>();
+            component.Knockback(collision.GetContact(0).normal);
+            component.TakeDamage(2f);
         }
     }
 }

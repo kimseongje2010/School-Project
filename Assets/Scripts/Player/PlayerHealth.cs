@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -10,6 +11,14 @@ public class PlayerHealth : MonoBehaviour
 
     [SerializeField] private PlayerDead playerDead;
     [SerializeField] private float bulletDamage = 4f;
+    [SerializeField] private float knockbackNormalForce = 30f;
+    [SerializeField] private float knockbackVerticalForce = 30f;
+    private Player_Movement player_Movement;
+
+    private void Awake()
+    {
+        player_Movement = GetComponent<Player_Movement>();
+    }
 
     private void Start()
     {
@@ -40,5 +49,14 @@ public class PlayerHealth : MonoBehaviour
                 playerDead.PlayerDie();
             }
         }
+    }
+
+    public void Knockback(Vector2 dir)
+    {
+        player_Movement.Knockback();
+        Rigidbody2D rb = GetComponent<Rigidbody2D>();
+        rb.AddForce(-dir * knockbackNormalForce, ForceMode2D.Impulse);
+        rb.AddForce(Vector2.up * knockbackVerticalForce, ForceMode2D.Impulse);
+        // Debug.Log($"Knockback: {dir * knockbackNormalForce + Vector2.up * knockbackVerticalForce}");
     }
 }

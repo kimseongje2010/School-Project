@@ -330,6 +330,8 @@ MonoBehaviour:
   canBeDamaged: 1
   playerDead: {fileID: 8572647598584773452}
   bulletDamage: 4
+  knockbackNormalForce: 5
+  knockbackVerticalForce: 0
 --- !u!1 &1976737048107404159
 GameObject:
   m_ObjectHideFlags: 0
