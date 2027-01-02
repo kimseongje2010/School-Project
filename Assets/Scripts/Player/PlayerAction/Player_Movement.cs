@@ -197,7 +197,6 @@ public class Player_Movement : MonoBehaviour
                 dashSpeed = -dashVelocity;
             }
         }
-
     }
 
     void Jump()
@@ -224,6 +223,6 @@ public class Player_Movement : MonoBehaviour
 
     public void Knockback()
     {
-        knockbackTimer = 0.2f;
+        knockbackTimer = 0.05f;
     }
 }
