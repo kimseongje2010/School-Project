@@ -11,10 +11,12 @@ public class DroneMovement : MonoBehaviour
     Vector3 follow_pos;
     GameObject player;
     RaycastHit2D hit;
+    LineRenderer lr;
     
     void Start()
     {
         rbody = GetComponent<Rigidbody2D>();
+        lr = GetComponent<LineRenderer>();
         rbody.gravityScale = 0;
         rbody.constraints = RigidbodyConstraints2D.FreezeRotation;
         player = GameObject.Find(playerName);
@@ -47,6 +49,8 @@ public class DroneMovement : MonoBehaviour
             findPlayer = true;
         }
         Debug.DrawRay(origin, direction * 10f, Color.red);
+        lr.SetPosition(0, origin);
+        lr.SetPosition(1, origin + direction * 10f);
     }
 
     void FixedUpdate()
