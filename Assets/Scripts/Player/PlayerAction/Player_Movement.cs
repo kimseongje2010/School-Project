@@ -75,17 +75,6 @@ public class Player_Movement : MonoBehaviour
         {
             if (!dashAction)
             {
-                // Running Animation
-                bool isRunning = Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.A);
-                anim.SetBool("IsRun", isRunning);
-                if (isRunning)
-                {
-                    transform.localScale = new Vector3(0.6f, 0.6f, 1f);
-                }
-                else
-                {
-                    transform.localScale = new Vector3(0.45f, 0.45f, 1f);
-                }
                 // standard movement
                 if (Input.GetKey("d"))
                 {
@@ -184,6 +173,19 @@ public class Player_Movement : MonoBehaviour
                 F_time = 0;
                 Can_formConversion = true;
             }
+        }
+
+        // Running Animation
+        bool isRunning = Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.A);
+        anim.SetBool("IsRun", isRunning || dashAction);
+        
+        if (isRunning || dashAction)
+        {
+            spriteRenderer.gameObject.transform.localScale = new Vector3(0.6f, 0.6f, 1f);
+        }
+        else
+        {
+            spriteRenderer.gameObject.transform.localScale = new Vector3(0.45f, 0.45f, 1f);
         }
     }
 
